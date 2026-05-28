@@ -79,9 +79,15 @@ async function main() {
 
   assert(reader.includes("Reader / Reading Suite"), "reader page did not render");
   assert(reader.includes("/reader.js"), "reader page missing script");
-  assert(reader.includes("id=\"segments\""), "reader page should render the reading pane");
   assert(reader.includes("id=\"chapters\""), "reader page should render the chapter view");
-  assert(reader.includes("id=\"chapter-view\""), "reader page should expose chapter toggle");
+  assert(reader.includes("id=\"continue-link\""), "reader page should expose resume link");
+
+  const section = await text(`/section.html?work_id=${encodeURIComponent(library.data.works[0].id)}&position=0`);
+
+  assert(section.includes("Section / Reading Suite"), "section page did not render");
+  assert(section.includes("/section.js"), "section page missing script");
+  assert(section.includes("id=\"section-body\""), "section page should render the focused section body");
+  assert(section.includes("id=\"next-section\""), "section page should expose section navigation");
 
   const importPatch = await json("/api/import/dry-run", { method: "POST" });
 
@@ -101,7 +107,7 @@ async function main() {
 
   assert(annotation.data.annotation.type === "Annotation", "annotation did not use Web Annotation shape");
 
-  console.log(JSON.stringify({ ok: true, checked: ["home", "reader", "health", "contracts", "library", "segments", "dry_run", "progress", "annotation"] }, null, 2));
+  console.log(JSON.stringify({ ok: true, checked: ["home", "reader", "section", "health", "contracts", "library", "segments", "dry_run", "progress", "annotation"] }, null, 2));
 }
 
 main()

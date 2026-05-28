@@ -10,7 +10,7 @@ Graph with stable segmentation, progress, notes, and rights metadata.
 - New `reading-suite` repo.
 - Local Node server with no runtime dependencies.
 - Seed library with one Gutenberg work and one local PDF placeholder.
-- Separate library front page and reading pane route.
+- Separate library front page, work contents route, and focused section reader route.
 - Stable segmentation into paragraph-like `work_segment` objects.
 - Dry-run import graph patches.
 - Dry-run reading progress patches.

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172554" />
+    <title>Section / Reading Suite</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell reader-shell">
+      <header class="reader-topbar">
+        <a id="chapters-link" class="back-link" href="/">Chapters</a>
+        <div class="reader-actions">
+          <button id="previous-section" type="button">Previous</button>
+          <button id="next-section" type="button">Next</button>
+          <button id="save-progress" type="button">Save Progress</button>
+          <button id="note-button" type="button">Note</button>
+        </div>
+      </header>
+
+      <article class="section-reader" aria-live="polite">
+        <p id="section-source" class="eyebrow">Loading section</p>
+        <h1 id="section-title">Reading Suite</h1>
+        <p id="section-status" class="reader-status">Loading section...</p>
+        <section id="section-body" class="section-body"></section>
+      </article>
+    </main>
+
+    <script src="/section.js"></script>
+  </body>
+</html>
