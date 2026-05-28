@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://selectproj.com/contracts/reading-graph-patch.schema.json",
+  "title": "Reading Graph Patch",
+  "type": "object",
+  "required": ["kind", "id", "mode", "idempotency_key", "operations"],
+  "properties": {
+    "kind": { "type": "string", "const": "graph_patch" },
+    "id": { "type": "string", "minLength": 1 },
+    "mode": { "type": "string", "enum": ["dry_run", "apply"] },
+    "idempotency_key": { "type": "string", "minLength": 1 },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["op", "object_kind", "object_id", "payload"],
+        "properties": {
+          "op": { "type": "string", "enum": ["upsert", "archive"] },
+          "object_kind": { "type": "string" },
+          "object_id": { "type": "string" },
+          "payload": { "type": "object" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,5 @@
+Executive Summary
+
+This placeholder represents locally supplied PDF text after extraction. The first implementation stores metadata and segment references before any durable full text policy is enabled.
+
+The PDF path must preserve source provenance, user ownership, page references when available, and rights metadata before graph application.

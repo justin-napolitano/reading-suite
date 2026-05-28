@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://selectproj.com/contracts/reading-segment.schema.json",
+  "title": "Reading Segment",
+  "type": "object",
+  "required": ["id", "work_id", "segment_type", "position", "excerpt", "source_hash"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "work_id": { "type": "string", "minLength": 1 },
+    "segment_type": { "type": "string", "enum": ["chapter", "section", "paragraph", "page", "chunk"] },
+    "position": { "type": "integer", "minimum": 0 },
+    "title": { "type": "string" },
+    "excerpt": { "type": "string" },
+    "selector": { "type": "object" },
+    "rights": { "type": "object" },
+    "source_hash": { "type": "string", "minLength": 16 }
+  },
+  "additionalProperties": true
+}

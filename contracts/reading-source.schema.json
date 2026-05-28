@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://selectproj.com/contracts/reading-source.schema.json",
+  "title": "Reading Source",
+  "type": "object",
+  "required": ["id", "source_type", "name", "rights"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "source_type": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "canonical_url": { "type": "string" },
+    "rights": { "type": "object" }
+  },
+  "additionalProperties": true
+}

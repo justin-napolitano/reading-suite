@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://selectproj.com/contracts/reading-work.schema.json",
+  "title": "Reading Work",
+  "type": "object",
+  "required": ["id", "source_id", "work_type", "title", "rights"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "source_id": { "type": "string", "minLength": 1 },
+    "work_type": { "type": "string", "enum": ["book", "pdf", "essay", "report", "article"] },
+    "title": { "type": "string", "minLength": 1 },
+    "creator": { "type": "string" },
+    "language": { "type": "string" },
+    "source_url": { "type": "string" },
+    "rights": { "type": "object" },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

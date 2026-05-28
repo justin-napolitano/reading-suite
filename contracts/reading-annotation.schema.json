@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://selectproj.com/contracts/reading-annotation.schema.json",
+  "title": "Reading Annotation",
+  "type": "object",
+  "required": ["id", "type", "motivation", "body", "target", "idempotency_key"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "type": { "type": "string", "const": "Annotation" },
+    "motivation": { "type": "string", "enum": ["bookmarking", "highlighting", "commenting", "tagging"] },
+    "body": { "type": "object" },
+    "target": { "type": "object" },
+    "idempotency_key": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "target": "jnap-life-graph",
+  "migrations": [
+    {
+      "id": "016_intel_reading_suite_progress",
+      "path": "integrations/life-graph/migrations/016_intel_reading_suite_progress.sql",
+      "description": "Add durable per-user reading progress for long-form works and segment positions.",
+      "apply_policy": "vendor_into_life_graph_then_run_migrator",
+      "safe_to_rerun": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-28T00:00:00.000Z",
+  "sources": [
+    {
+      "id": "project-gutenberg",
+      "source_type": "public_domain_library",
+      "name": "Project Gutenberg",
+      "canonical_url": "https://www.gutenberg.org/",
+      "rights": {
+        "full_text_storage": "allowed_when_us_public_domain_confirmed",
+        "license_ref": "project-gutenberg-license",
+        "jurisdiction_note": "Check non-US rights before use outside the United States."
+      }
+    },
+    {
+      "id": "local-pdf-library",
+      "source_type": "local_document_library",
+      "name": "Local PDF Library",
+      "canonical_url": "",
+      "rights": {
+        "full_text_storage": "metadata_only_by_default",
+        "license_ref": "user-provided"
+      }
+    }
+  ],
+  "works": [
+    {
+      "id": "gutenberg-84",
+      "source_id": "project-gutenberg",
+      "work_type": "book",
+      "title": "Frankenstein; Or, The Modern Prometheus",
+      "creator": "Mary Wollstonecraft Shelley",
+      "language": "en",
+      "published_year": 1818,
+      "source_url": "https://www.gutenberg.org/ebooks/84",
+      "text_url": "https://www.gutenberg.org/files/84/84-0.txt",
+      "rights": {
+        "full_text_storage": "allowed_when_us_public_domain_confirmed",
+        "source_license_url": "https://www.gutenberg.org/policy/license"
+      },
+      "tags": ["classic", "fiction", "gutenberg"],
+      "fixture_text_path": "test/fixtures/frankenstein-sample.txt"
+    },
+    {
+      "id": "local-pdf-placeholder",
+      "source_id": "local-pdf-library",
+      "work_type": "pdf",
+      "title": "Local PDF Placeholder",
+      "creator": "User provided",
+      "language": "en",
+      "source_url": "",
+      "rights": {
+        "full_text_storage": "metadata_only_by_default",
+        "source_license_url": ""
+      },
+      "tags": ["pdf", "local"],
+      "fixture_text_path": "test/fixtures/pdf-sample.txt"
+    }
+  ]
+}

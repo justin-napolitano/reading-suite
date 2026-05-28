@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://selectproj.com/contracts/reading-progress.schema.json",
+  "title": "Reading Progress",
+  "type": "object",
+  "required": ["id", "work_id", "actor_id", "position", "progress_state", "idempotency_key"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "work_id": { "type": "string", "minLength": 1 },
+    "actor_id": { "type": "string", "minLength": 1 },
+    "segment_id": { "type": "string" },
+    "position": { "type": "integer", "minimum": 0 },
+    "progress_state": { "type": "string", "enum": ["queued", "reading", "paused", "finished", "archived"] },
+    "percent_complete": { "type": "number", "minimum": 0, "maximum": 1 },
+    "idempotency_key": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": true
+}
