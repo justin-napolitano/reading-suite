@@ -94,6 +94,12 @@ h2 {
   font-weight: 800;
 }
 
+.reader-actions button.is-active {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -198,6 +204,44 @@ h2 {
   color: var(--muted);
   font-size: 0.86rem;
   font-weight: 800;
+}
+
+.chapters {
+  display: grid;
+  gap: 0;
+  max-width: 860px;
+  padding-top: 24px;
+}
+
+.chapters button {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 18px;
+  padding: 17px 0;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.chapters button:hover strong,
+.chapters button:focus-visible strong,
+.chapters button.is-active strong {
+  color: var(--accent);
+}
+
+.chapters span {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.chapters strong {
+  font-size: clamp(1.05rem, 2vw, 1.32rem);
+  line-height: 1.25;
+  font-weight: 620;
+  transition: color 140ms ease;
 }
 
 .segments {

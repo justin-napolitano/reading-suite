@@ -12,6 +12,8 @@
       <header class="reader-topbar">
         <a class="back-link" href="/">Library</a>
         <div class="reader-actions">
+          <button id="chapter-view" type="button">Chapters</button>
+          <button id="reading-view" type="button">Progress</button>
           <button id="save-progress" type="button">Save Progress</button>
           <button id="note-button" type="button">Note</button>
         </div>
@@ -21,6 +23,7 @@
         <p id="reader-source" class="eyebrow">Loading work</p>
         <h1 id="reader-title">Reading Suite</h1>
         <p id="reader-status" class="reader-status">Loading segments...</p>
+        <nav id="chapters" class="chapters" aria-label="Chapter view"></nav>
         <div id="segments" class="segments"></div>
       </article>
     </main>

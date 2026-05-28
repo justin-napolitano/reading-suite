@@ -80,6 +80,8 @@ async function main() {
   assert(reader.includes("Reader / Reading Suite"), "reader page did not render");
   assert(reader.includes("/reader.js"), "reader page missing script");
   assert(reader.includes("id=\"segments\""), "reader page should render the reading pane");
+  assert(reader.includes("id=\"chapters\""), "reader page should render the chapter view");
+  assert(reader.includes("id=\"chapter-view\""), "reader page should expose chapter toggle");
 
   const importPatch = await json("/api/import/dry-run", { method: "POST" });
 
