@@ -1,16 +1,12 @@
 const state = {
-  works: [],
-  selectedWork: null
+  works: []
 };
 
 const els = {
   dryRun: document.querySelector("#dry-run-button"),
   status: document.querySelector("#status"),
   count: document.querySelector("#count"),
-  list: document.querySelector("#work-list"),
-  readerSource: document.querySelector("#reader-source"),
-  readerTitle: document.querySelector("#reader-title"),
-  segments: document.querySelector("#segments")
+  list: document.querySelector("#work-list")
 };
 
 function setStatus(message, isError = false) {
@@ -40,17 +36,18 @@ function renderWorks() {
   els.list.innerHTML = "";
   state.works.forEach((work) => {
     const li = document.createElement("li");
-    const button = document.createElement("button");
+    const link = document.createElement("a");
     const title = document.createElement("strong");
     const meta = document.createElement("span");
+    const summary = document.createElement("p");
 
-    button.type = "button";
-    button.className = state.selectedWork?.id === work.id ? "is-active" : "";
+    link.href = `/reader.html?work_id=${encodeURIComponent(work.id)}`;
+    link.className = "work-card";
     title.textContent = work.title;
     meta.textContent = [work.creator, work.work_type, `${work.segment_count} segments`].filter(Boolean).join(" / ");
-    button.append(title, meta);
-    button.addEventListener("click", () => loadSegments(work.id));
-    li.appendChild(button);
+    summary.textContent = [work.source_id, work.rights?.full_text_storage].filter(Boolean).join(" / ");
+    link.append(meta, title, summary);
+    li.appendChild(link);
     els.list.appendChild(li);
   });
 }
@@ -63,37 +60,6 @@ async function loadLibrary() {
     els.count.textContent = `${state.works.length} works`;
     setStatus("Library loaded.");
     renderWorks();
-    if (state.works[0]) {
-      loadSegments(state.works[0].id);
-    }
-  } catch (err) {
-    setStatus(err instanceof Error ? err.message : String(err), true);
-  }
-}
-
-async function loadSegments(workId) {
-  try {
-    const payload = await api(`/api/works/${encodeURIComponent(workId)}/segments`);
-    const work = payload.data.work;
-    const segments = payload.data.segments || [];
-
-    state.selectedWork = work;
-    renderWorks();
-    els.readerSource.textContent = [work.source_id, work.work_type, work.rights?.full_text_storage].filter(Boolean).join(" / ");
-    els.readerTitle.textContent = work.title;
-    els.segments.innerHTML = "";
-    segments.forEach((segment) => {
-      const section = document.createElement("section");
-      const marker = document.createElement("span");
-      const p = document.createElement("p");
-
-      section.className = "segment";
-      marker.textContent = String(segment.position + 1).padStart(2, "0");
-      p.textContent = segment.excerpt;
-      section.append(marker, p);
-      els.segments.appendChild(section);
-    });
-    setStatus(`${segments.length} stable segments ready.`);
   } catch (err) {
     setStatus(err instanceof Error ? err.message : String(err), true);
   }

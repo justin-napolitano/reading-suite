@@ -24,6 +24,12 @@ npm run dev
 
 Open `http://127.0.0.1:4215`.
 
+The root page is the library/front page. Each work opens in a separate reader page:
+
+```text
+/reader.html?work_id=gutenberg-84
+```
+
 ## API
 
 - `GET /api/health`

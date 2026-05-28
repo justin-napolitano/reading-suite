@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172554" />
+    <title>Reader / Reading Suite</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell reader-shell">
+      <header class="reader-topbar">
+        <a class="back-link" href="/">Library</a>
+        <div class="reader-actions">
+          <button id="save-progress" type="button">Save Progress</button>
+          <button id="note-button" type="button">Note</button>
+        </div>
+      </header>
+
+      <article class="reader-page" aria-live="polite">
+        <p id="reader-source" class="eyebrow">Loading work</p>
+        <h1 id="reader-title">Reading Suite</h1>
+        <p id="reader-status" class="reader-status">Loading segments...</p>
+        <div id="segments" class="segments"></div>
+      </article>
+    </main>
+
+    <script src="/reader.js"></script>
+  </body>
+</html>

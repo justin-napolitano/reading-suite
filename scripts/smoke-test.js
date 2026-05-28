@@ -57,6 +57,7 @@ async function main() {
 
   assert(home.includes("Reading Suite"), "home did not render");
   assert(home.includes("/app.js"), "home missing app script");
+  assert(!home.includes("id=\"segments\""), "home should not render the reader pane");
 
   const health = await json("/api/health");
 
@@ -73,6 +74,12 @@ async function main() {
   const segments = await json(`/api/works/${encodeURIComponent(library.data.works[0].id)}/segments`);
 
   assert(segments.data.segments.length >= 1, "segments endpoint returned no segments");
+
+  const reader = await text(`/reader.html?work_id=${encodeURIComponent(library.data.works[0].id)}`);
+
+  assert(reader.includes("Reader / Reading Suite"), "reader page did not render");
+  assert(reader.includes("/reader.js"), "reader page missing script");
+  assert(reader.includes("id=\"segments\""), "reader page should render the reading pane");
 
   const importPatch = await json("/api/import/dry-run", { method: "POST" });
 
@@ -92,7 +99,7 @@ async function main() {
 
   assert(annotation.data.annotation.type === "Annotation", "annotation did not use Web Annotation shape");
 
-  console.log(JSON.stringify({ ok: true, checked: ["home", "health", "contracts", "library", "segments", "dry_run", "progress", "annotation"] }, null, 2));
+  console.log(JSON.stringify({ ok: true, checked: ["home", "reader", "health", "contracts", "library", "segments", "dry_run", "progress", "annotation"] }, null, 2));
 }
 
 main()
