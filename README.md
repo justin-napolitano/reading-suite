@@ -24,6 +24,20 @@ npm run dev
 
 Open `http://127.0.0.1:4215`.
 
+The root page is the library/front page. Each work opens in a separate contents page:
+
+```text
+/reader.html?work_id=gutenberg-84
+```
+
+Each chapter or section opens in a focused reader page. If local progress exists, the work contents page resumes to the
+saved section by default; add `view=chapters` to inspect the chapter list.
+
+```text
+/section.html?work_id=gutenberg-84&position=0
+/reader.html?work_id=gutenberg-84&view=chapters
+```
+
 ## API
 
 - `GET /api/health`
